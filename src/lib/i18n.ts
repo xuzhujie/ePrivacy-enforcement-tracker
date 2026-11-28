@@ -30,3 +30,13 @@ export function formatDate(value: string, language: Language): string {
     timeZone: 'UTC',
   }).format(date)
 }
+
+export function formatTimestampDate(value: string, language: Language, timeZone?: string): string {
+  const date = new Date(value)
+  return new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-GB', {
+    year: 'numeric',
+    month: language === 'zh' ? 'numeric' : 'short',
+    day: 'numeric',
+    ...(timeZone ? { timeZone } : {}),
+  }).format(date)
+}

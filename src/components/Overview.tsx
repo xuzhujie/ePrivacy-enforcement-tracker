@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, CircleAlert, Database, ShieldCheck } from 'lu
 import { DATA_AS_OF, EVIDENCE_STATUS_META, TOPIC_META, type EnforcementTopic } from '../data/cases.ts'
 import type { DashboardMetrics } from '../data/dashboardMetrics.ts'
 import type { Language } from '../lib/i18n.ts'
-import { formatDate, formatFine } from '../lib/i18n.ts'
+import { formatDate, formatFine, formatTimestampDate } from '../lib/i18n.ts'
 import { copy } from '../lib/copy.ts'
 import type { ViewKey } from '../lib/appState.ts'
 import type { SourceStatusHistorySummary, SourceStatusSummary } from '../lib/sourceStatus.ts'
@@ -106,13 +106,13 @@ export function Overview({ metrics, language, onViewChange, sourceStatus, source
           <div className={`source-status-summary source-status-summary-${sourceStatus.label}`}>
             <span>{copy(language, 'sourceReachability')}</span>
             {sourceStatus.checkedAt ? (
-              <strong>{sourceStatus.okCount}/{sourceStatus.totalCount} {copy(language, 'sourceReachable')} · {formatDate(sourceStatus.checkedAt.slice(0, 10), language)}</strong>
+              <strong>{sourceStatus.okCount}/{sourceStatus.totalCount} {copy(language, 'sourceReachable')} · {formatTimestampDate(sourceStatus.checkedAt, language)}</strong>
             ) : (
               <strong>{copy(language, 'sourceStatusUnavailable')}</strong>
             )}
           </div>
           {sourceStatus.attentionCount > 0 && <p className="source-status-note">{sourceStatus.attentionCount} {copy(language, 'sourceNeedsReview')}</p>}
-          {sourceHistory.depth > 0 && <p className="source-history-note">{sourceHistory.depth} {copy(language, 'sourceHistorySnapshots')} · {formatDate(sourceHistory.latestCheckedAt?.slice(0, 10) ?? DATA_AS_OF, language)}</p>}
+          {sourceHistory.depth > 0 && <p className="source-history-note">{sourceHistory.depth} {copy(language, 'sourceHistorySnapshots')} · {sourceHistory.latestCheckedAt ? formatTimestampDate(sourceHistory.latestCheckedAt, language) : formatDate(DATA_AS_OF, language)}</p>}
           {hasActiveFilters && <p className="data-quality-note">{copy(language, 'filterScopeNote')}</p>}
         </section>
       </div>

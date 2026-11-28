@@ -1,5 +1,13 @@
 # 维护日志
 
+## 2026-11-29
+
+- 重新联网巡检 33 个官方来源：21 个返回 2xx、12 个 HTTP 403 待复核、0 个确认失效；来源历史现保留 5 个有界快照。12 个 403 为 3 个 CNIL 页面与 9 个 Légifrance 决定页；CALOGA 的 CNIL 官方公告本轮已返回 200。
+- 修复总览来源新鲜度日期把 UTC 时间戳直接截成日期的问题；自动巡检时间现在按查看者本地时区显示，案件的日期型字段仍保持稳定的日期格式。
+- 复核 [SOLOCAL SAN-2025-001](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051630617) 与 [CALOGA SAN-2025-002](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051660380)：两份决定都只给出混合依据总罚款，未给出 CPCE 与 GDPR 的金额分配，继续保持 `fineEur = null`、`amountAllocation = unresolved`、不计入 ePrivacy 总额。
+- 重新读取 [AEPD PS/00051/2023](https://www.aepd.es/documento/ps-00051-2023.pdf)：金额、主体和 LSSI Article 22(2) 已确认，但公开 PDF 没有可核验的精确决定日期；文件的 HTTP `Last-Modified` 不作为法律日期，案件保留 2023 年年末日期占位。
+- 案件数据、金额总额和 App SDK 边界没有变化；没有发现新的“明确 SDK + ePrivacy 法律依据”处罚。
+
 ## 2026-11-21
 
 - 通过联网巡检刷新 33 个官方来源：21 个返回 2xx、12 个 HTTP 403 待复核、0 个确认失效；来源历史保留 4 个有界快照。
