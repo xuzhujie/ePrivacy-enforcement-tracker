@@ -46,8 +46,8 @@ npm run sources:check -- --output public/source-status.json --history-output pub
 - 最近一次来源与 App SDK 覆盖审计：[`docs/source-audit-2026-11-29.md`](docs/source-audit-2026-11-29.md)
 - 来源巡检：[`scripts/check-sources.ts`](scripts/check-sources.ts)
 
-当前数据截至 `2026-11-21`。Massimo Dutti 已补挂 AEPD 直接决定并移出复核队列；App SDK 仍包含一条官方明确提及 SDK 的 GDPR-only 参考记录，但该记录不计入 ePrivacy 处罚总额；没有官方明确文字时，仍不把普通移动 App API 或终端访问推断为 SDK。
-自动来源可达性状态最近巡检于 `2026-11-29`；它与人工证据状态分开维护。
+当前数据截至 `2026-11-21`。Massimo Dutti 已补挂 AEPD 直接决定与复议决定，初次处罚决定日期核实为 `2023-06-13`；App SDK 仍包含一条官方明确提及 SDK 的 GDPR-only 参考记录，但该记录不计入 ePrivacy 处罚总额；没有官方明确文字时，仍不把普通移动 App API 或终端访问推断为 SDK。
+自动来源可达性状态最近巡检于 `2026-11-29`：34 个来源、20 个 2xx、14 个待复核、0 个 blocking；它与人工证据状态分开维护。
 
 ## CI / GitHub Pages
 

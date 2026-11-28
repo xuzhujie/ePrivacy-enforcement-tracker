@@ -56,10 +56,11 @@ Date: 2026-11-20
 
 ## 2026-11-29 maintenance follow-up
 
-- 最新联网来源快照为 33 个 URL、21 个 2xx、12 个 403、0 个确认失效；历史文件保留 5 个快照。12 个 403 仍由 3 个 CNIL 页面和 9 个 Légifrance 决定页组成，自动可达性没有改变人工 `verified` 状态。
+- 2026-11-29 的专项来源快照更新为 34 个 URL、20 个 2xx、14 个待复核、0 个 blocking；其中 12 个是 403、2 个是 AEPD PDF 的 503，历史文件保留 6 个快照。自动可达性没有改变人工 `verified` 状态。
 - 总览来源新鲜度日期已改为按查看者本地时区格式化 ISO 时间戳，避免在亚洲时区把跨 UTC 午夜的巡检显示成前一天；案件日期字段仍使用稳定的日期型格式。
 - [SOLOCAL SAN-2025-001](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051630617) 第 489 段和 [CALOGA SAN-2025-002](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051660380) 第 436 段均将整笔罚款表述为同时针对 CPCE 与 GDPR 的总额，未拆分金额；两案继续留在复核队列。
-- [AEPD PS/00051/2023](https://www.aepd.es/documento/ps-00051-2023.pdf) 的公开 PDF 正文、PDF 元数据和公开检索页均未提供可确认的精确签署日期。文件传输层的 `Last-Modified` 不等于决定日期，因此不把它写入 `decisionDate`。
+- [AEPD PS/00051/2023 复议决定](https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf) 明确写明被复议的初次处罚决定日期为 2023-06-13；案件现在使用该日期，文件传输层的 `Last-Modified` 仍不作为法律日期。
+- 日期更新后的当前数据为 21 个案件、36 条案件—来源记录、34 个去重来源、18 个纳入案件、€1,684,355,500 纳入总额、2 个复核案件；最新来源快照为 34 个 URL、20 个 2xx、14 个待复核、0 个 blocking，历史保留 6 个快照。
 
 ## Intentional deviations and remaining risk
 

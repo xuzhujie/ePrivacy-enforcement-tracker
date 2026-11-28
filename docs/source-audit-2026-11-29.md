@@ -4,15 +4,15 @@
 
 ## 1. 来源巡检
 
-2026-11-29（Asia/Shanghai；快照时间为 `2026-11-28T16:43:53.535Z`）联网快照来自 [`public/source-status.json`](../public/source-status.json)，历史记录来自 [`public/source-status-history.json`](../public/source-status-history.json)：
+2026-11-29（Asia/Shanghai；快照时间为 `2026-11-28T17:07:41.040Z`）联网快照来自 [`public/source-status.json`](../public/source-status.json)，历史记录来自 [`public/source-status-history.json`](../public/source-status-history.json)：
 
-- 33 个去重后的官方来源 URL；
-- 21 个返回 2xx；
-- 12 个返回 HTTP 403，标记为 `needs_review`；
+- 34 个去重后的官方来源 URL；
+- 20 个返回 2xx；
+- 14 个返回访问受限或暂时性服务错误，标记为 `needs_review`；
 - 0 个确认失效或无法连接；
-- 历史文件当前保留 5 个真实快照（上限为 12 个）。
+- 历史文件当前保留 6 个真实快照（上限为 12 个）。
 
-本轮 12 个 403 包括 3 个 CNIL 页面（Orange 后续禁令、Orange 邮箱广告、COSMOSPACE/TELEMAQUE 公告）和 9 个 Légifrance 决定页。CALOGA 的 CNIL 官方公告本轮返回 200。Légifrance 决定页仍保留为原始决定入口；没有发现可安全替换且能代表同一决定的更稳定官方地址。403 仍不覆盖人工 `verificationStatus = verified`。
+本轮 12 个 403 包括 3 个 CNIL 页面（Orange 后续禁令、Orange 邮箱广告、COSMOSPACE/TELEMAQUE 公告）和 9 个 Légifrance 决定页；另有 2 个 AEPD PDF 返回 503。429/5xx 仅标记为自动可达性待复核，404/410 和网络错误才计为 blocking；没有发现可安全替换且能代表同一决定的更稳定官方地址。403/503 均不覆盖人工 `verificationStatus = verified`。
 
 ## 2. SOLOCAL 与 CALOGA 金额复核
 
@@ -23,13 +23,13 @@
 
 ## 3. Massimo Dutti 日期复核
 
-[AEPD PS/00051/2023](https://www.aepd.es/documento/ps-00051-2023.pdf) 的 24 页 PDF 再次确认主体 `GRUPO MASSIMO DUTTI, S.A.`、程序号 `EXP202210347 (PS/00051/2023)`、LSSI Article 22(2) 和 €5,000 罚款。公开 PDF 正文、PDF 元数据和 AEPD 公开检索页没有提供可确认的签署/作出日期；文件的 HTTP `Last-Modified` 仅是服务端文件元信息，不能推断为法律决定日期。
+[AEPD PS/00051/2023](https://www.aepd.es/documento/ps-00051-2023.pdf) 的 24 页 PDF 确认主体 `GRUPO MASSIMO DUTTI, S.A.`、程序号 `EXP202210347 (PS/00051/2023)`、LSSI Article 22(2) 和 €5,000 罚款。补充核验 [AEPD PS/00051/2023 复议决定](https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf) 后，AEPD 明确写明被复议的初次处罚决定日期为 `2023-06-13`；该复议文书作为日期的官方旁证，不替换初次决定文本。文件的 HTTP `Last-Modified` 仍仅是服务端文件元信息，不能推断为法律决定日期。
 
-因此案件继续使用 `2023-12-31` 作为年份归档占位，金额和证据级别不变。后续发现 AEPD 可核验精确日期时，再单独更新 `decisionDate`、`latestDate` 和对应事件。
+因此案件的 `decisionDate`、`latestDate` 和对应事件现统一为 `2023-06-13`，金额和证据级别不变。
 
 ## 4. 当前影响
 
-- 案件数据仍为 21 个案件、35 条案件—来源记录、33 个去重来源；
+- 案件数据现为 21 个案件、36 条案件—来源记录、34 个去重来源；
 - ePrivacy 纳入案件仍为 18 条，纳入金额仍为 €1,684,355,500；
 - 复核队列仍为 SOLOCAL 与 CALOGA 两条；
 - 没有新增满足“官方明确 SDK 事实 + ePrivacy 法律依据”的处罚。

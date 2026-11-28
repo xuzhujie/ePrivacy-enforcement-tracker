@@ -22,7 +22,7 @@ test('aggregates only explicitly excluded ePrivacy cases', () => {
   assert.equal(metrics.topicCounts.device_identifiers, 3)
   assert.equal(metrics.allTopicCounts.app_sdk, 1)
   assert.ok(metrics.sourceCount >= 28)
-  assert.deepEqual(metrics.sourceEvidenceStatusCounts, { verified: 33, needs_review: 0 })
+  assert.deepEqual(metrics.sourceEvidenceStatusCounts, { verified: 34, needs_review: 0 })
 })
 
 test('deduplicates official source URLs while retaining case coverage', () => {

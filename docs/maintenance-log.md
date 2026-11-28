@@ -6,6 +6,9 @@
 - 修复总览来源新鲜度日期把 UTC 时间戳直接截成日期的问题；自动巡检时间现在按查看者本地时区显示，案件的日期型字段仍保持稳定的日期格式。
 - 复核 [SOLOCAL SAN-2025-001](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051630617) 与 [CALOGA SAN-2025-002](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000051660380)：两份决定都只给出混合依据总罚款，未给出 CPCE 与 GDPR 的金额分配，继续保持 `fineEur = null`、`amountAllocation = unresolved`、不计入 ePrivacy 总额。
 - 重新读取 [AEPD PS/00051/2023](https://www.aepd.es/documento/ps-00051-2023.pdf)：金额、主体和 LSSI Article 22(2) 已确认，但公开 PDF 没有可核验的精确决定日期；文件的 HTTP `Last-Modified` 不作为法律日期，案件保留 2023 年年末日期占位。
+- 通过 [AEPD PS/00051/2023 复议决定](https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf)确认初次处罚决定日期为 2023-06-13；案件的 `decisionDate`、`latestDate` 和对应事件已移除年份末占位，金额和法律依据不变。
+- 新增复议决定后，数据为 21 个案件、36 条案件—来源记录、34 个去重来源；来源巡检为 34 个 URL、20 个 2xx、14 个待复核、0 个 blocking。12 个 403 和 2 个 AEPD 503 只触发可达性维护，不覆盖人工证据状态。
+- 来源监控新增边界：429/5xx 归为 `needs_review`，404/410/网络错误才归为 `unreachable`，避免临时服务错误被误报为官方来源移除。
 - 案件数据、金额总额和 App SDK 边界没有变化；没有发现新的“明确 SDK + ePrivacy 法律依据”处罚。
 
 ## 2026-11-21

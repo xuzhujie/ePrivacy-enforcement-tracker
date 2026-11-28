@@ -37,7 +37,7 @@
 
 `.github/workflows/quality-and-pages.yml` 在 Pull Request 和 `main` 分支 push 时执行数据质量检查、测试、lint 和构建；`main` 通过质量门后，会把 `dist` 发布到 GitHub Pages。部署前会生成当前 `public/source-status.json` 及有界 `public/source-status-history.json`，但来源可达性告警不会改变案件证据或金额归属。仓库需要在 GitHub 的 Pages 设置中选择 GitHub Actions 作为来源，并为工作流保留 Pages 写入权限。
 
-GitHub Actions 工作流也支持定期来源检查：`source-monitor.yml` 每周检查登记库里的官方 URL，并在手动触发时生成来源状态报告和 Pages 快照。来源失效只会触发维护告警，不会自动把案件升级为已核验；新增或无法拆分的案件仍必须显式进入 `needs_review` 队列。HTTP 403 记录为可达性待复核，不作为确认失效。2026-11-29 的专项复核仍为 33 个来源、21 个 2xx、12 个 403、0 个确认失效；12 个 403 由 3 个 CNIL 页面和 9 个 Légifrance 决定页组成，CALOGA 的 CNIL 公告本轮返回 200。AEPD `PS/00051/2023` 直接决定保持可访问；详见 [`docs/source-audit-2026-11-29.md`](source-audit-2026-11-29.md)。
+GitHub Actions 工作流也支持定期来源检查：`source-monitor.yml` 每周检查登记库里的官方 URL，并在手动触发时生成来源状态报告和 Pages 快照。来源失效只会触发维护告警，不会自动把案件升级为已核验；新增或无法拆分的案件仍必须显式进入 `needs_review` 队列。HTTP 403、429 和 5xx 记录为可达性待复核，不作为确认失效；404、410 和网络错误才计为 blocking。2026-11-29 的专项复核为 34 个来源、20 个 2xx、14 个待复核、0 个 blocking，其中 12 个是 403、2 个是 AEPD PDF 的 503。CALOGA 的 CNIL 公告本轮返回 200；详见 [`docs/source-audit-2026-11-29.md`](source-audit-2026-11-29.md)。
 
 ## 建议维护节奏
 
@@ -53,4 +53,4 @@ GitHub Actions 工作流也支持定期来源检查：`source-monitor.yml` 每�
 
 本轮官方检索没有发现同时满足“明确 SDK 事实”和“明确 ePrivacy 法律依据”的新增处罚；FNAC Darty 和 Meta 的已入库记录仍分别保持“App API/标识符”和“终端相册访问”边界，不反推为 SDK。CNIL 的移动应用建议属于合规指引，不作为执法案件纳入；后续仍按上述双重条件回填。
 
-AEPD `PS/00051/2023` 的直接决定已经核验金额、主体和 LSSI Article 22(2)，但公开 PDF 正文和元数据没有显示可确认的签署/作出日期；HTTP `Last-Modified` 只代表文件服务元信息，不能当作法律决定日期。因此案件仍使用 2023 年年末占位日期进行年份归档，直到 AEPD 提供可核验的精确日期。
+AEPD `PS/00051/2023` 的直接决定已经核验金额、主体和 LSSI Article 22(2)；其官方复议决定进一步明确初次处罚决定日期为 2023-06-13。因此案件现在使用 `2023-06-13` 作为 `decisionDate`、`latestDate` 和对应事件日期。两个 PDF 的 HTTP `Last-Modified` 仍只代表文件服务元信息，不能当作法律决定日期。
