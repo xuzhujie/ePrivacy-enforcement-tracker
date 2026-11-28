@@ -76,10 +76,10 @@
 - [x] **Step 1: Run the complete quality gate**: `npm run data:check`, `npm test`, `npm run lint`, `npm run build`, and `git diff --check`.
 - [x] **Step 2: Write and run the source-status regression test** proving HTTP 429/5xx responses are `needs_review`, while 404/410/network errors remain blocking.
 - [x] **Step 3: Implement the minimal classifier change**, then rerun the focused test and the live source monitor without changing manual evidence status.
-- [ ] **Step 4: Perform a final diff/status review**, confirm no secrets or generated temporary files are tracked, and review the changed data/doc/workflow boundaries.
-- [ ] **Step 5: Push `main` and wait for the quality-and-pages workflow to complete successfully; inspect annotations for the prior Node.js runtime warning.**
-- [ ] **Step 6: Verify the published Pages URL, deployed `source-status.json`, and updates feed over HTTPS.**
-- [ ] **Step 7: Record the final verification and any remaining minor operational risks in this plan.**
+- [x] **Step 4: Perform a final diff/status review**, confirm no secrets or generated temporary files are tracked, and review the changed data/doc/workflow boundaries.
+- [x] **Step 5: Push `main` and wait for the quality-and-pages workflow to complete successfully; inspect annotations for the prior Node.js runtime warning.**
+- [x] **Step 6: Verify the published Pages URL, deployed `source-status.json`, and updates feed over HTTPS.**
+- [x] **Step 7: Record the final verification and any remaining minor operational risks in this plan.**
 
 ## Execution Rulings
 
@@ -88,4 +88,11 @@
 - **Ruling:** Treat HTTP 429 and 5xx responses as `needs_review` rather than `unreachable`; the new official AEPD reconsideration PDF is first-party and web-readable but returned a transient 503 to the local monitor, so blocking deployment would falsely imply confirmed removal. The cost if wrong is a delayed alert for a genuinely unavailable source, mitigated by retaining 404/410 and network errors as blocking and preserving the raw status code.
 
 ## Progress ledger
+
+- 2026-11-29: Task 1 committed as `e5eda02`; Massimo Dutti’s initial sanction date is now 2023-06-13, corroborated by the official AEPD reconsideration decision, with 21 cases and 36 case-source records.
+- 2026-11-29: Task 2 committed as `cd00a1d`; workflows now use checkout/setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5 and upload-artifact v7.
+- 2026-11-29: Task 3 committed as `0b069c5`; source monitoring now treats 429/5xx as `needs_review`, while 404/410/network errors remain blocking. The committed snapshot is 34 URLs, 20 2xx, 14 needs-review, 0 blocking, with 6 history snapshots.
+- 2026-11-29: Independent review of `c01ec69..0b069c5` found no Critical or Important issues and assessed the branch ready to merge.
+- 2026-11-29: Published main at `0b069c5`; quality-and-pages run [46169607887](https://github.com/xuzhujie/ePrivacy-enforcement-tracker/actions/runs/46169607887) and Export updates feed run [46169607886](https://github.com/xuzhujie/ePrivacy-enforcement-tracker/actions/runs/46169607886) both succeeded. The prior “Node.js 20 is deprecated” action warning is absent; unrelated npm `eslint@9.39.5` and Node `punycode` deprecation messages remain deferred.
+- 2026-11-29: HTTPS verification returned 200 for [GitHub Pages](https://xuzhujie.github.io/ePrivacy-enforcement-tracker/); deployed `source-status.json` reported 34/20/14/0 at `2026-11-28T17:17:20.257Z`, and `data/updates.json` parsed successfully with `updated_at = 2026-11-21`.
 
