@@ -6,7 +6,10 @@ test('classifies source response statuses without treating access blocks as conf
   assert.equal(classifySourceStatus(200), 'ok')
   assert.equal(classifySourceStatus(302), 'ok')
   assert.equal(classifySourceStatus(403), 'needs_review')
+  assert.equal(classifySourceStatus(429), 'needs_review')
+  assert.equal(classifySourceStatus(503), 'needs_review')
   assert.equal(classifySourceStatus(404), 'unreachable')
+  assert.equal(classifySourceStatus(410), 'unreachable')
   assert.equal(classifySourceStatus(null), 'unreachable')
 })
 

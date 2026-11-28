@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-11-28T16:43:53.535Z",
-  "totalCount": 33,
-  "okCount": 21,
-  "attentionCount": 12,
+  "checkedAt": "2026-11-28T17:07:41.040Z",
+  "totalCount": 34,
+  "okCount": 20,
+  "attentionCount": 14,
   "blockingCount": 0,
   "results": [
     {
@@ -25,9 +25,15 @@
     },
     {
       "url": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-      "statusCode": 200,
+      "statusCode": 503,
       "finalUrl": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-      "status": "ok"
+      "status": "needs_review"
+    },
+    {
+      "url": "https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf",
+      "statusCode": 503,
+      "finalUrl": "https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf",
+      "status": "needs_review"
     },
     {
       "url": "https://www.aepd.es/memorias/memoria-aepd-2023.pdf",

@@ -39,7 +39,8 @@ export function parseSourceMonitorArgs(args: readonly string[]): SourceMonitorOu
 
 export function classifySourceStatus(statusCode: number | null): SourceCheckStatus {
   if (statusCode != null && statusCode >= 200 && statusCode < 400) return 'ok'
-  if (statusCode != null && statusCode >= 400 && statusCode < 404) return 'needs_review'
+  if (statusCode === 404 || statusCode === 410) return 'unreachable'
+  if (statusCode != null && statusCode >= 400 && statusCode < 600) return 'needs_review'
   return 'unreachable'
 }
 
