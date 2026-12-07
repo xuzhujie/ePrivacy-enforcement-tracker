@@ -1,23 +1,23 @@
 {
   "snapshots": [
     {
-      "checkedAt": "2026-11-30T12:10:18.750Z",
+      "checkedAt": "2026-12-07T11:59:00.634Z",
       "totalCount": 34,
-      "okCount": 16,
-      "attentionCount": 18,
-      "blockingCount": 7,
+      "okCount": 21,
+      "attentionCount": 13,
+      "blockingCount": 0,
       "results": [
         {
           "url": "https://cnil.fr/en/closure-injunction-issued-against-orange",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 403,
+          "finalUrl": "https://cnil.fr/en/closure-injunction-issued-against-orange",
+          "status": "needs_review"
         },
         {
           "url": "https://cnil.fr/en/data-brokers-caloga-fined-eu80000",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 200,
+          "finalUrl": "https://cnil.fr/en/data-brokers-caloga-fined-eu80000",
+          "status": "ok"
         },
         {
           "url": "https://dataprotection.ie/en/news-media/latest-news/data-protection-commission-welcomes-outcome-prosecution-marketing-offences-1",
@@ -27,9 +27,9 @@
         },
         {
           "url": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-          "statusCode": 500,
+          "statusCode": 200,
           "finalUrl": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-          "status": "needs_review"
+          "status": "ok"
         },
         {
           "url": "https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf",
@@ -45,15 +45,15 @@
         },
         {
           "url": "https://www.cnil.fr/en/advertisements-inserted-among-emails-orange-fined-eu50-million",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 403,
+          "finalUrl": "https://www.cnil.fr/en/advertisements-inserted-among-emails-orange-fined-eu50-million",
+          "status": "needs_review"
         },
         {
           "url": "https://www.cnil.fr/en/closure-injunction-google",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 200,
+          "finalUrl": "https://www.cnil.fr/en/closure-injunction-google",
+          "status": "ok"
         },
         {
           "url": "https://www.cnil.fr/en/cookie-regulation-cnil-continuing-action-plan-initiated-2019-and-has-imposed-two-fines-shein-and",
@@ -63,9 +63,9 @@
         },
         {
           "url": "https://www.cnil.fr/en/cookies-american-express-fined-eu15-million-cnil",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 200,
+          "finalUrl": "https://www.cnil.fr/en/cookies-american-express-fined-eu15-million-cnil",
+          "status": "ok"
         },
         {
           "url": "https://www.cnil.fr/en/cookies-and-advertisements-inserted-between-emails-google-fined-325-million-euros-cnil",
@@ -75,9 +75,9 @@
         },
         {
           "url": "https://www.cnil.fr/en/cookies-placed-without-consent-company-publishes-website-vanityfairfr-fined-750000-euros",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 200,
+          "finalUrl": "https://www.cnil.fr/en/cookies-placed-without-consent-company-publishes-website-vanityfairfr-fined-750000-euros",
+          "status": "ok"
         },
         {
           "url": "https://www.cnil.fr/en/cookies-placed-without-consent-shein-fined-150-million-euros-cnil",
@@ -93,9 +93,9 @@
         },
         {
           "url": "https://www.cnil.fr/en/online-clairvoyance-cosmospace-and-telemaque-fined-eu250000-and-eu150000",
-          "statusCode": null,
-          "error": "The operation was aborted due to timeout",
-          "status": "unreachable"
+          "statusCode": 403,
+          "finalUrl": "https://www.cnil.fr/en/online-clairvoyance-cosmospace-and-telemaque-fined-eu250000-and-eu150000",
+          "status": "needs_review"
         },
         {
           "url": "https://www.cnil.fr/en/sanction-app-cookies-fnac",
