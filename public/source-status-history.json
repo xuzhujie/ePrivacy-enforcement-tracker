@@ -1,10 +1,10 @@
 {
   "snapshots": [
     {
-      "checkedAt": "2026-12-07T11:59:00.634Z",
+      "checkedAt": "2026-12-14T17:56:14.583Z",
       "totalCount": 34,
-      "okCount": 21,
-      "attentionCount": 13,
+      "okCount": 20,
+      "attentionCount": 14,
       "blockingCount": 0,
       "results": [
         {
@@ -27,9 +27,9 @@
         },
         {
           "url": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-          "statusCode": 200,
+          "statusCode": 500,
           "finalUrl": "https://www.aepd.es/documento/ps-00051-2023.pdf",
-          "status": "ok"
+          "status": "needs_review"
         },
         {
           "url": "https://www.aepd.es/documento/reposicion-ps-00051-2023.pdf",
